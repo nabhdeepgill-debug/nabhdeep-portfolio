@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nabhdeep Kaur Gill — CRM & Operations Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #132944;
+    --navy-mid: #1C3858;
+    --navy-light: #25476E;
+    --teal: #0A9396;
+    --teal-light: #94D2BD;
+    --gold: #E9C46A;
+    --gold-pale: #F4D58D;
+    --cream: #F0EBE3;
+    --white: #FFFFFF;
+    --muted: #8BA5C0;
+    --border: rgba(148, 210, 189, 0.18);
+    --card-bg: rgba(28, 56, 88, 0.72);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== CURSOR ===== */
+  * { cursor: none; }
+  #cursor {
+    width: 10px; height: 10px;
+    background: var(--teal);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--teal-light);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(19,41,68,0.97) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148,210,189,0.06);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(19,41,68,0.97);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--teal);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 50%, rgba(10,147,150,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 85% 30%, rgba(233,196,106,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 80% at 50% 100%, rgba(10,147,150,0.07) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148,210,189,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,210,189,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+  }
+  .hero-content {
+    max-width: 900px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(10,147,150,0.12);
+    border: 1px solid rgba(10,147,150,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s ease forwards;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s ease forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    color: var(--teal-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s ease forwards;
+  }
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s ease forwards;
+  }
+  .hero-desc strong { color: var(--cream); font-weight: 500; }
+  .hero-ctas {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s ease forwards;
+  }
+  .btn-primary {
+    padding: 0.85rem 2.2rem;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.25s;
+    border: 1px solid var(--teal);
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--teal-light);
+    border-color: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(10,147,150,0.25);
+  }
+  .btn-secondary {
+    padding: 0.85rem 2.2rem;
+    background: transparent;
+    color: var(--cream);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--teal-light);
+    color: var(--teal-light);
+    transform: translateY(-2px);
+  }
+  .hero-stats {
+    display: flex; gap: 4rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.3s ease forwards;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.8s ease forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 0 0 40px;
+    height: 1px;
+    background: var(--teal);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+  .about-text p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .about-text p strong { color: var(--cream); font-weight: 500; }
+  .about-highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--teal-light);
+    line-height: 1.5;
+    border-left: 2px solid var(--teal);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .about-sidebar {}
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .info-card-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(148,210,189,0.07);
+    font-size: 0.88rem;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--muted); font-weight: 400; }
+  .info-val { color: var(--cream); font-weight: 500; text-align: right; }
+  .lang-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .lang-tag {
+    padding: 0.25rem 0.8rem;
+    background: rgba(10,147,150,0.12);
+    border: 1px solid rgba(10,147,150,0.25);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: var(--teal-light);
+  }
+
+  /* ===== SKILLS ===== */
+  #skills {}
+  .skills-intro {
+    color: var(--muted); font-size: 1.05rem; max-width: 560px;
+    margin-top: 1rem; margin-bottom: 3.5rem;
+    font-weight: 300; line-height: 1.8;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-cat {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-cat::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(to bottom, var(--teal), var(--gold));
+    transition: height 0.4s ease;
+  }
+  .skill-cat:hover::before { height: 100%; }
+  .skill-cat:hover {
+    border-color: rgba(10,147,150,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .skill-cat-icon {
+    font-size: 1.8rem; margin-bottom: 0.8rem;
+  }
+  .skill-cat-name {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 1.2rem;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    color: var(--cream);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+  }
+  .skill-pill:hover {
+    border-color: var(--teal-light);
+    color: var(--teal-light);
+    background: rgba(10,147,150,0.08);
+  }
+
+  /* ===== EXPERIENCE ===== */
+  #experience { background: var(--navy-mid); }
+  .timeline {
+    margin-top: 4rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+  .timeline-item {
+    padding: 0 0 4rem 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 3px rgba(10,147,150,0.2);
+  }
+  .timeline-meta {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+  }
+  .timeline-location {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .timeline-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-role {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+  }
+  .timeline-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 1.2rem;
+    position: relative;
+    font-weight: 300;
+  }
+  .timeline-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--teal);
+    font-size: 0.8rem;
+  }
+  .timeline-bullets li strong { color: var(--cream); font-weight: 500; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .timeline-tag {
+    padding: 0.2rem 0.7rem;
+    background: rgba(10,147,150,0.1);
+    border: 1px solid rgba(10,147,150,0.2);
+    border-radius: 100px;
+    font-size: 0.7rem;
+    color: var(--teal-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== PROJECTS ===== */
+  #projects {}
+  .projects-intro {
+    color: var(--muted); max-width: 520px; font-size: 1.05rem;
+    font-weight: 300; line-height: 1.8; margin-top: 1rem; margin-bottom: 3.5rem;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(10,147,150,0.06), transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover::after { opacity: 1; }
+  .project-card:hover {
+    border-color: rgba(10,147,150,0.35);
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  }
+  .project-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(233,196,106,0.12);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .project-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(10,147,150,0.12);
+    border: 1px solid rgba(10,147,150,0.25);
+    border-radius: 100px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tool {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ===== EDUCATION ===== */
+  #education { background: var(--navy-mid); }
+  .education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .edu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+  .edu-card:hover {
+    border-color: rgba(10,147,150,0.3);
+    transform: translateY(-3px);
+  }
+  .edu-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .edu-school strong { color: var(--gold-pale); font-weight: 500; }
+
+  /* ===== CERTS ===== */
+  #certifications {}
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+  .cert-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem 1.6rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .cert-item:hover {
+    border-color: rgba(233,196,106,0.3);
+    transform: translateY(-2px);
+  }
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: rgba(233,196,106,0.1);
+    border: 1px solid rgba(233,196,106,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 0.2rem;
+  }
+  .cert-issuer {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  .contact-inner { max-width: 680px; margin: 0 auto; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.4;
+    margin: 2rem 0;
+  }
+  .contact-tagline em { color: var(--gold); font-style: normal; }
+  .contact-links {
+    display: flex; justify-content: center; align-items: center;
+    gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+  }
+  .contact-link:hover { color: var(--teal-light); border-color: var(--teal); }
+  .contact-link svg { width: 16px; height: 16px; }
+  .contact-availability {
+    margin-top: 3.5rem;
+    padding: 1.5rem 2rem;
+    background: rgba(10,147,150,0.07);
+    border: 1px solid rgba(10,147,150,0.2);
+    border-radius: 8px;
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--teal-light);
+    font-weight: 500;
+  }
+  .contact-availability::before {
+    content: '● ';
+    color: var(--teal);
+    animation: pulse 2s infinite;
+    display: inline;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 2.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+    color: rgba(139, 165, 192, 0.5);
+  }
+  footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--teal-light); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.8rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 5rem 1.8rem; }
+    #hero { padding: 6rem 1.8rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.8rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    #hero { padding: 5rem 1.4rem 2rem; }
+    section { padding: 4rem 1.4rem; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">NK.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Remote Roles · EST / CET</div>
+    <h1 class="hero-name">Nabhdeep <em>Kaur Gill</em></h1>
+    <p class="hero-title">CRM &amp; Operations Professional | HubSpot Certified | Marketing &amp; Business Operations</p>
+    <p class="hero-desc">
+      6+ years across financial services, marketing operations, and customer operations — spanning <strong>India and Canada.</strong> Skilled in CRM systems, campaign reporting, customer operations, and documenting structured workflows across marketing and financial environments.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Let's Connect</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">CRM Data Accuracy</div>
+      </div>
+      <div>
+        <div class="stat-num">25%</div>
+        <div class="stat-label">TAT Reduction</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 — Who I Am</div>
+    <h2 class="section-title">CRM &amp; Operations<br><em>Professional.</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>With 6+ years across <strong>financial services, marketing operations, and customer operations</strong> — spanning India and Canada — I've developed a cross-functional background that bridges CRM data management, process documentation, and campaign analytics.</p>
+        <p>I've maintained <strong>98% CRM data accuracy</strong> across 100+ daily accounts in regulated financial operations, documented SOPs that standardized campaign execution across 15+ locations, and tracked campaign performance data that contributed to a <strong>17% improvement in campaign ROI</strong>.</p>
+        <div class="about-highlight">
+          "I work best in the background — structuring systems, documenting processes, and building workflows that remote teams can follow consistently."
+        </div>
+        <p>Over the past year, I've been deliberately building toward <strong>CRM-focused operations roles</strong> — earning 3 HubSpot certifications, completing Zapier automation learning, and developing portfolio projects in CRM audit and process redesign.</p>
+        <p>Currently based in <strong>Mumbai, India</strong> — available immediately for fully remote positions. Comfortable working EST and CET time zones.</p>
+      </div>
+      <div class="about-sidebar reveal" style="transition-delay:0.15s">
+        <div class="info-card">
+          <div class="info-card-title">Quick Profile</div>
+          <div class="info-row"><span class="info-key">Location</span><span class="info-val">Mumbai, India (Remote)</span></div>
+          <div class="info-row"><span class="info-key">Target Roles</span><span class="info-val">CRM Admin · Ops Analyst</span></div>
+          <div class="info-row"><span class="info-key">Timezone</span><span class="info-val">EST / CET Flexible</span></div>
+          <div class="info-row"><span class="info-key">Availability</span><span class="info-val">Immediate</span></div>
+          <div class="info-row"><span class="info-key">Work Type</span><span class="info-val">Fully Remote</span></div>
+          <div class="info-row"><span class="info-key">Markets</span><span class="info-val">US · Canada · Europe · UAE</span></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Languages</div>
+          <div class="lang-list">
+            <span class="lang-tag">English (Fluent)</span>
+            <span class="lang-tag">Hindi (Native)</span>
+            <span class="lang-tag">Punjabi (Native)</span>
+            <span class="lang-tag">Marathi (Native)</span>
+            <span class="lang-tag">French (B1)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">02 — What I Do</div>
+    <h2 class="section-title">Tools &amp; <em>Capabilities</em></h2>
+    <p class="skills-intro">A toolkit built through 7+ years of real-world operations, marketing, and financial services — now extended with CRM certifications and AI-assisted documentation skills.</p>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <div class="skill-cat-icon">🎯</div>
+        <div class="skill-cat-name">CRM & Data</div>
+        <div class="skill-pills">
+          <span class="skill-pill">HubSpot CRM</span>
+          <span class="skill-pill">Salesforce</span>
+          <span class="skill-pill">Zendesk</span>
+          <span class="skill-pill">Data Integrity</span>
+          <span class="skill-pill">CRM Configuration</span>
+          <span class="skill-pill">CRM Reporting</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.1s">
+        <div class="skill-cat-icon">⚡</div>
+        <div class="skill-cat-name">Automation & AI</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Zapier</span>
+          <span class="skill-pill">ChatGPT / AI Prompting</span>
+          <span class="skill-pill">Notion AI</span>
+          <span class="skill-pill">Workflow Automation</span>
+          <span class="skill-pill">Email Automation (HubSpot)</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.2s">
+        <div class="skill-cat-icon">📊</div>
+        <div class="skill-cat-name">Analytics & Reporting</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Google Sheets</span>
+          <span class="skill-pill">KPI Dashboards</span>
+          <span class="skill-pill">Data Analysis</span>
+          <span class="skill-pill">Campaign Reporting</span>
+          <span class="skill-pill">Market Analysis</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.05s">
+        <div class="skill-cat-icon">🔧</div>
+        <div class="skill-cat-name">Operations</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Process Improvement</span>
+          <span class="skill-pill">SOP Documentation</span>
+          <span class="skill-pill">Project Management</span>
+          <span class="skill-pill">Agile Methodologies</span>
+          <span class="skill-pill">Inventory Optimization</span>
+          <span class="skill-pill">Compliance (FDCPA)</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.15s">
+        <div class="skill-cat-icon">📣</div>
+        <div class="skill-cat-name">Marketing Operations</div>
+        <div class="skill-pills">
+          <span class="skill-pill">HubSpot Marketing</span>
+          <span class="skill-pill">Email Marketing</span>
+          <span class="skill-pill">Campaign Analytics</span>
+          <span class="skill-pill">Conversion Optimization</span>
+          <span class="skill-pill">Lead Nurturing</span>
+          <span class="skill-pill">Brand Strategy</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal" style="transition-delay:0.25s">
+        <div class="skill-cat-icon">🤝</div>
+        <div class="skill-cat-name">Collaboration</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Slack</span>
+          <span class="skill-pill">Notion</span>
+          <span class="skill-pill">Remote-First Work</span>
+          <span class="skill-pill">Cross-functional Teams</span>
+          <span class="skill-pill">Client Management</span>
+          <span class="skill-pill">Financial Services</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">03 — Career Journey</div>
+    <h2 class="section-title">Where I've <em>Delivered</em></h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">JAN 2025 — PRESENT</span>
+          <span class="timeline-location">Remote</span>
+        </div>
+        <div class="timeline-company">Independent</div>
+        <div class="timeline-role">Operations & Process Consultant · CRM Specialist · AI Upskilling</div>
+        <ul class="timeline-bullets">
+          <li>Completed <strong>3 HubSpot certifications</strong>: Sales Hub, Inbound Sales, and Revenue Operations — with hands-on practice using HubSpot Free tier (contacts, pipeline setup, and reporting).</li>
+          <li>Developing self-directed portfolio projects in <strong>CRM audit, process documentation, and SOP writing</strong> using HubSpot and AI-assisted tools (in progress).</li>
+          <li>Studied <strong>Zapier, Zendesk, Slack, and Notion</strong> for distributed remote operations environments through structured self-learning.</li>
+          <li>Achieved <strong>French B1 proficiency</strong> (TEF Canada equivalent) and volunteered with Zooniverse on data classification projects.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">HubSpot Certified</span>
+          <span class="timeline-tag">Zapier (Learning)</span>
+          <span class="timeline-tag">Zendesk</span>
+          <span class="timeline-tag">French B1</span>
+          <span class="timeline-tag">Zooniverse</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">JUN — DEC 2024</span>
+          <span class="timeline-location">Ontario, Canada</span>
+        </div>
+        <div class="timeline-company">Gatestone & Co.</div>
+        <div class="timeline-role">Financial Services Representative</div>
+        <ul class="timeline-bullets">
+          <li>Maintained <strong>98% CRM data accuracy</strong> across 100+ daily accounts — zero compliance breaches in regulated financial operations.</li>
+          <li>Ranked in the <strong>top 5% of performance metrics</strong> across the team through structured account management and data-driven prioritization.</li>
+          <li>Applied FDCPA compliance frameworks to 50+ weekly payment case reviews, meeting all regulatory and audit requirements.</li>
+          <li>Used skip-tracing tools and data analysis to improve <strong>contact success rates by 25%</strong> and contributed to 120% of quarterly collection targets.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Salesforce CRM</span>
+          <span class="timeline-tag">FDCPA Compliance</span>
+          <span class="timeline-tag">Data Analysis</span>
+          <span class="timeline-tag">Skip-Tracing</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">SEP 2023 — FEB 2024</span>
+          <span class="timeline-location">Toronto, Ontario</span>
+        </div>
+        <div class="timeline-company">Smart Circle International</div>
+        <div class="timeline-role">Event Marketing Specialist</div>
+        <ul class="timeline-bullets">
+          <li>Delivered promotional campaigns across 15+ locations for Rogers, driving a <strong>22% increase in sales conversion rates</strong>.</li>
+          <li>Coordinated lead generation and qualification across events — achieving a <strong>33% increase in product trial sign-ups</strong> vs baseline.</li>
+          <li>Documented event execution SOPs and setup checklists, standardizing processes and <strong>reducing setup time by 20%</strong>.</li>
+          <li>Promoted to Team Leader within two weeks of joining based on performance.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Campaign Analytics</span>
+          <span class="timeline-tag">SOP Documentation</span>
+          <span class="timeline-tag">Lead Generation</span>
+          <span class="timeline-tag">Team Leadership</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">DEC 2022 — APR 2023</span>
+          <span class="timeline-location">Ontario, Canada</span>
+        </div>
+        <div class="timeline-company">Tim Hortons – Brantford General Hospital</div>
+        <div class="timeline-role">Operations Supervisor</div>
+        <ul class="timeline-bullets">
+          <li>Supervised daily operations for a high-traffic hospital-site location — overseeing <strong>inventory management, staff scheduling, and health & safety compliance</strong>.</li>
+          <li>Optimized inventory tracking and production workflows, reducing daily waste and ensuring product availability consistency during peak hospital hours.</li>
+          <li>Maintained <strong>100% transaction accuracy</strong> across cash and electronic payment processing for hospital staff and patients.</li>
+          <li>Managed multi-channel queries and maintained service standards in a time-sensitive, regulated healthcare environment.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">Operations Management</span>
+          <span class="timeline-tag">Inventory Control</span>
+          <span class="timeline-tag">Compliance</span>
+          <span class="timeline-tag">Staff Scheduling</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+          <span class="timeline-location">Mumbai, India</span>
+        </div>
+        <div class="timeline-company">Hetal Impex</div>
+        <div class="timeline-role">Assistant Marketing Manager</div>
+        <ul class="timeline-bullets">
+          <li>Developed annual marketing plans tied to product launches, driving <strong>17% growth in brand awareness</strong> across distribution channels.</li>
+          <li>Led vendor negotiations reducing <strong>procurement costs by 10%</strong> while maintaining execution quality across 20+ partner outlets.</li>
+          <li>Built and tracked marketing dashboards in Excel and HubSpot, contributing to a <strong>17% improvement in campaign ROI</strong>.</li>
+          <li>Mentored and led a cross-functional team of 5–8, <strong>improving campaign delivery timelines by 20%</strong> through structured sprint planning.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">HubSpot</span>
+          <span class="timeline-tag">Google Sheets</span>
+          <span class="timeline-tag">Brand Strategy</span>
+          <span class="timeline-tag">Team Management</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-period">JUL 2017 — AUG 2019</span>
+          <span class="timeline-location">Mumbai, India</span>
+        </div>
+        <div class="timeline-company">ICICI Prudential AMC</div>
+        <div class="timeline-role">Relationship Manager</div>
+        <ul class="timeline-bullets">
+          <li>Designed and executed 8 in-branch campaigns across 7+ retail branches, achieving a <strong>22% uplift in customer engagement</strong>.</li>
+          <li>Managed client investment portfolios, contributing to a <strong>10% increase in AUM</strong> and maintaining a 95% client retention rate.</li>
+          <li>Trained 100+ branch staff through structured knowledge sessions, improving CRM data entry consistency across all locations.</li>
+          <li>Drove digital banking adoption, achieving a <strong>30% rise in digital literacy scores</strong> and contributing to 25% revenue growth.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="timeline-tag">CRM Management</span>
+          <span class="timeline-tag">Financial Products</span>
+          <span class="timeline-tag">Staff Training</span>
+          <span class="timeline-tag">Digital Adoption</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">04 — Learning Projects</div>
+    <h2 class="section-title">Simulated <em>CRM Projects</em></h2>
+    <p class="projects-intro">Portfolio projects built to demonstrate CRM administration, process documentation, and operational reporting skills. Projects 01–03 are simulated/self-directed work using HubSpot free tier and AI tools; Project 04 is real internship work.</p>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-num">01</div>
+        <div class="project-tag">CRM · HubSpot · Self-Directed</div>
+        <div class="project-name">HubSpot CRM Audit Report</div>
+        <div class="project-desc"><em style="font-size:0.78rem;color:var(--teal-light);">Self-directed project using HubSpot Free version and simulated CRM dataset.</em><br><br>Simulated CRM audit identifying data gaps, duplicate records, and pipeline misconfigurations. Produced a structured recommendations report with prioritized remediation steps — using ChatGPT for report formatting.</div>
+        <div class="project-tools">
+          <span class="project-tool">HubSpot</span>
+          <span class="project-tool">ChatGPT</span>
+          <span class="project-tool">Excel</span>
+          <span class="project-tool">Notion</span>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-num">02</div>
+        <div class="project-tag">Process · SOP · Self-Directed</div>
+        <div class="project-name">Process Redesign SOP</div>
+        <div class="project-desc"><em style="font-size:0.78rem;color:var(--teal-light);">Self-directed project — fictional process, real documentation.</em><br><br>Redesigned a fictional administrative workflow using structured process mapping. Applied Agile principles to identify bottlenecks and produced a complete SOP with step-by-step instructions.</div>
+        <div class="project-tools">
+          <span class="project-tool">Zapier</span>
+          <span class="project-tool">ChatGPT</span>
+          <span class="project-tool">Notion</span>
+          <span class="project-tool">HubSpot</span>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-num">03</div>
+        <div class="project-tag">Analytics · Reporting · Self-Directed</div>
+        <div class="project-name">Business Performance Report</div>
+        <div class="project-desc"><em style="font-size:0.78rem;color:var(--teal-light);">Self-directed project using sample data and Google Sheets.</em><br><br>Compiled a performance report combining sample CRM data, campaign metrics, and operational KPIs. Used structured prompting to generate stakeholder narrative summaries.</div>
+        <div class="project-tools">
+          <span class="project-tool">GA4</span>
+          <span class="project-tool">Excel</span>
+          <span class="project-tool">ChatGPT</span>
+          <span class="project-tool">HubSpot</span>
+        </div>
+      </div>
+      <div class="project-card reveal" style="transition-delay:0.05s">
+        <div class="project-num">04</div>
+        <div class="project-tag">E-Commerce · Operations</div>
+        <div class="project-name">RCF E-Commerce Platform Launch</div>
+        <div class="project-desc">Led the launch of an e-commerce platform for RCF Ltd. (Rashtriya Chemicals), implementing continuous engagement models with branches, standardizing client communication, and cutting TAT by 30%.</div>
+        <div class="project-tools">
+          <span class="project-tool">E-Commerce</span>
+          <span class="project-tool">Lead Tracking</span>
+          <span class="project-tool">Process Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">05 — Education</div>
+    <h2 class="section-title">Academic <em>Foundation</em></h2>
+    <div class="education-grid">
+      <div class="edu-card reveal">
+        <div class="edu-year">2022 — 2023 · Ontario, Canada</div>
+        <div class="edu-degree">Post-Graduate Diploma in Project Management</div>
+        <div class="edu-school"><strong>Conestoga College</strong> · Focus: Agile, Risk Management, Process Frameworks</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.1s">
+        <div class="edu-year">2015 — 2017 · Mumbai, India</div>
+        <div class="edu-degree">MBA — International Marketing</div>
+        <div class="edu-school"><strong>University of Mumbai</strong> · Specialization: International Marketing & Business Strategy</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.2s">
+        <div class="edu-year">2011 — 2014 · Mumbai, India</div>
+        <div class="edu-degree">BSc — Computer Science</div>
+        <div class="edu-school"><strong>University of Mumbai</strong> · Foundation in systems thinking and data structures</div>
+      </div>
+      <div class="edu-card reveal" style="transition-delay:0.15s">
+        <div class="edu-year">2024 — 2025 · Remote</div>
+        <div class="edu-degree">Self-Directed CRM & Language Upskilling</div>
+        <div class="edu-school"><strong>Independent</strong> · French B1 acquisition · HubSpot ecosystem (3 certifications) · Zapier automation · AI-assisted documentation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-label">06 — Credentials</div>
+    <h2 class="section-title">Certifications &amp; <em>Awards</em></h2>
+    <div class="certs-grid">
+      <div class="cert-item reveal">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">HubSpot Inbound Sales</div>
+          <div class="cert-issuer">HubSpot Academy · 2024</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.05s">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">HubSpot Revenue Operations</div>
+          <div class="cert-issuer">HubSpot Academy · 2024</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.1s">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">HubSpot Sales Software</div>
+          <div class="cert-issuer">HubSpot Academy · 2024</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.15s">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">Canadian Investment Funds Course</div>
+          <div class="cert-issuer">IFSE Institute · 2023</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.2s">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">Advanced Certificate — International Trade</div>
+          <div class="cert-issuer">Chambers of Commerce · 2022</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.08s">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">Digital Marketing</div>
+          <div class="cert-issuer">DMTI · 2019</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.12s">
+        <div class="cert-icon">🥇</div>
+        <div>
+          <div class="cert-name">Captain's League Trophy</div>
+          <div class="cert-issuer">ICICI Prudential AMC · 2018</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.18s">
+        <div class="cert-icon">🥇</div>
+        <div>
+          <div class="cert-name">SIP & MF Connect Trophy</div>
+          <div class="cert-issuer">ICICI Prudential AMC · 2018</div>
+        </div>
+      </div>
+      <div class="cert-item reveal" style="transition-delay:0.22s">
+        <div class="cert-icon">⚡</div>
+        <div>
+          <div class="cert-name">Promoted to Team Leader (2 weeks)</div>
+          <div class="cert-issuer">Smart Circle International · 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center">07 — Get In Touch</div>
+      <h2 class="section-title">Let's <em>Work Together</em></h2>
+      <p class="contact-tagline">
+        Hiring for a remote CRM or Ops role? I'd love to learn about the <em>problem you're trying to solve.</em>
+      </p>
+      <div class="contact-links">
+        <a href="mailto:nabhdeepgill@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          nabhdeepgill@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/nabhdeep" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/nabhdeep
+        </a>
+        <a href="tel:+17045428950" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.26 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +1 (704) 542-8950
+        </a>
+      </div>
+      <div class="contact-availability">
+        Open to remote CRM Administrator · CRM Analyst · Operations Analyst · Business Analyst roles
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Nabhdeep Kaur Gill. All rights reserved.</span>
+  <span>Mumbai, India · Remote-Ready · <a href="https://www.linkedin.com/in/nabhdeep" target="_blank">LinkedIn</a></span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform += ' scale(1.6)'; ring.style.opacity = '0.8'; });
+    el.addEventListener('mouseleave', () => { ring.style.opacity = '0.5'; });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection Observer for reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--teal-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
